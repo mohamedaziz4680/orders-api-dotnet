@@ -46,11 +46,25 @@ curl -X POST http://localhost:5000/api/orders \
         {"productName":"USB-C Hub","unitPrice":40,"quantity":1}]}'
 ```
 
-مخرجات حقيقية من تشغيل فعلي:
+الإنشاء بيرجّع معرّف الطلب بس (201 Created)، وده مخرج حقيقي من تشغيل فعلي:
 
 ```json
-{"id":"a5bd1a31-ab57-4c5b-a52d-f84750ea8368","customerName":"Portfolio Demo","status":"Pending","total":91,
- "items":[{"productName":"Wireless Keyboard","unitPrice":25.5,"quantity":2,"lineTotal":51},
+{"id":"ae4d918b-289f-4194-8940-fae22003059d"}
+```
+
+بعدها بتجيب الطلب كامل بالمعرّف ده:
+
+```bash
+curl http://localhost:5000/api/orders/ae4d918b-289f-4194-8940-fae22003059d \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+مخرج حقيقي من نفس التشغيل، والإجمالي محسوب جوه الـ Domain:
+
+```json
+{"id":"ae4d918b-289f-4194-8940-fae22003059d","customerName":"Portfolio Demo","status":"Pending",
+ "createdAt":"2026-12-08T09:43:36.961+00:00","total":91.0,
+ "items":[{"productName":"Wireless Keyboard","unitPrice":25.5,"quantity":2,"lineTotal":51.0},
           {"productName":"USB-C Hub","unitPrice":40,"quantity":1,"lineTotal":40}]}
 ```
 
